@@ -1,0 +1,14 @@
+# Dépendances Node.js
+node_modules/
+
+# Configuration privée
+.env
+.env.*
+!.env.example
+
+# Journaux
+*.log
+
+# Fichiers du système
+.DS_Store
+Thumbs.db
