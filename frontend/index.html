@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explorez les données solaires et climatiques et estimez votre potentiel de production solaire avec FrenchSun.">
+
+    <title>FrenchSun — Potentiel solaire en France
+    </title>
+
+    <!-- Polices communes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@800&family=Outfit:wght@600;700;800&family=Poppins:wght@700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Mapbox GL JS -->
+    <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.24.0/mapbox-gl.css">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.24.0/mapbox-gl.js">
+    </script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+
+    <!-- Styles communs -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body data-theme="light" class="page-home">
+
+    <!-- Chargement général -->
+    <div id="global-loading" class="loading-overlay">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin fa-3x" aria-hidden="true">
+            </i>
+            <p>Chargement...
+            </p>
+        </div>
+    </div>
+
+    <!-- HEADER PERMANENT -->
+    <header>
+        <div class="header-container">
+
+            <!-- Logo commun -->
+            <div class="logo">
+                <a href="#accueil" data-page="accueil" aria-label="FrenchSun - Accueil">
+                    <img src="assets/icons/logo-frenchsun.svg" class="french-sun-logo" alt="FrenchSun">
+                </a>
+            </div>
+
+            <!-- Navigation ordinateur -->
+            <nav class="desktop-nav" aria-label="Navigation principale">
+                <ul>
+                    <li>
+                        <a href="#accueil" data-page="accueil" class="active" aria-current="page">
+                            <i class="fas fa-home" aria-hidden="true">
+                            </i>
+                            Accueil
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#calculateur" data-page="calculateur">
+                            <i class="fas fa-calculator" aria-hidden="true">
+                            </i>
+                            Calculateur
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#explorer" data-page="explorer">
+                            <i class="fas fa-map-marked-alt" aria-hidden="true">
+                            </i>
+                            Explorer
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#blog" data-page="blog">
+                            <i class="fas fa-blog" aria-hidden="true">
+                            </i>
+                            Blog
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact" data-page="contact">
+                            <i class="fas fa-envelope" aria-hidden="true">
+                            </i>
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Bouton du menu mobile -->
+            <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
+                <span>
+                </span>
+                <span>
+                </span>
+                <span>
+                </span>
+            </button>
+
+            <!-- Navigation mobile -->
+            <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile">
+                <ul>
+                    <li>
+                        <a href="#accueil" data-page="accueil" class="active" aria-current="page">
+                            <i class="fas fa-home" aria-hidden="true">
+                            </i>
+                            Accueil
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#calculateur" data-page="calculateur">
+                            <i class="fas fa-calculator" aria-hidden="true">
+                            </i>
+                            Calculateur
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#explorer" data-page="explorer">
+                            <i class="fas fa-map-marked-alt" aria-hidden="true">
+                            </i>
+                            Explorer
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#blog" data-page="blog">
+                            <i class="fas fa-blog" aria-hidden="true">
+                            </i>
+                            Blog
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact" data-page="contact">
+                            <i class="fas fa-envelope" aria-hidden="true">
+                            </i>
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- CONTENU ET FOOTER DE LA PAGE SÉLECTIONNÉE -->
+    <div id="page-content" aria-busy="true">
+        <noscript>
+            <p>Activez JavaScript pour naviguer sur FrenchSun.
+            </p>
+        </noscript>
+    </div>
+
+    <!-- Changement de thème commun -->
+    <button type="button" id="theme-toggle" class="theme-toggle action-button action-outline" aria-label="Basculer en mode sombre">
+        <i class="fas fa-moon" aria-hidden="true">
+        </i>
+    </button>
+
+    <!-- Modale commune -->
+    <div id="error-modal" class="modal" role="alertdialog" aria-modal="true" aria-hidden="true" aria-labelledby="error-title" aria-describedby="error-message">
+        <div class="modal-content">
+            <h2 id="error-title">
+                <i class="fas fa-exclamation-triangle" aria-hidden="true">
+                </i>
+                Erreur
+            </h2>
+            <p id="error-message">Une erreur est survenue. Veuillez réessayer.
+            </p>
+            <button type="button" id="error-close" class="action-button action-primary">OK
+            </button>
+        </div>
+    </div>
+
+    <!-- Configuration avant le script principal -->
+    <script src="assets/js/config.js">
+    </script>
+    <script src="assets/js/script.js">
+    </script>
+
+</body>
+</html>

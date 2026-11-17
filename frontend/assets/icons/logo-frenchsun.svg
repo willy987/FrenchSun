@@ -1,0 +1,34 @@
+<svg class="french-sun-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 360" role="img" aria-labelledby="fs-title fs-description">
+	<title id="fs-title">FrenchSun</title>
+	<desc id="fs-description">Un contour blanc simplifié de la Manche et de la façade atlantique accompagne un soleil doré et le nom FrenchSun.</desc>
+
+	<defs>
+		<linearGradient id="fs-solar-gradient" x1="65" y1="35" x2="285" y2="315" gradientUnits="userSpaceOnUse">
+			<stop offset="0%" stop-color="#FFF09A"/>
+			<stop offset="40%" stop-color="#FFD21A"/>
+			<stop offset="100%" stop-color="#FF9400"/>
+		</linearGradient>
+
+		<linearGradient id="fs-word-gradient" x1="820" y1="120" x2="1130" y2="245" gradientUnits="userSpaceOnUse">
+			<stop offset="0%" stop-color="#FFE66B"/>
+			<stop offset="100%" stop-color="#FFB000"/>
+		</linearGradient>
+
+		<mask id="fs-solar-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="360" style="mask-type: luminance;">
+			<rect x="0" y="0" width="360" height="360" fill="#FFFFFF"/>
+			<g fill="none" stroke="#000000" stroke-linecap="round">
+				<path d="M 235 25 L 175 55 L 125 45 L 105 90 L 30 105 L 70 145 L 90 220 L 75 290 L 145 335" transform="translate(75 0)" fill="none" stroke="#000000" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>
+			</g>
+		</mask>
+	</defs>
+
+	<!-- Soleil sculpté par des courbes transparentes -->
+	<circle cx="175" cy="180" r="145" fill="url(#fs-solar-gradient)" mask="url(#fs-solar-mask)"/>
+						
+
+	<!-- Contour blanc épaissi et décalé vers la gauche -->
+	<path d="M 235 25 L 175 55 L 125 45 L 105 90 L 30 105 L 70 145 L 90 220 L 75 290 L 145 335" transform="translate(220 180) scale(1.05) translate(-132.5 -180)" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+
+	<!-- Nom sur une seule ligne, sans espace -->
+	<text x="330" y="300" font-family="Inter, sans-serif" font-size="200" font-weight="900" font-style="normal" letter-spacing="-7"><tspan fill="#FFFFFF">French</tspan><tspan fill="url(#fs-word-gradient)">Sun</tspan></text>
+</svg>

@@ -1,0 +1,333 @@
+<!-- HERO SECTION -->
+<section class="hero-contact" aria-labelledby="contact-hero-title">
+    <div class="hero-container">
+        <h1 id="contact-hero-title">Contactez-nous
+        </h1>
+        <p>Une question sur vos projets solaires ? Notre équipe est là pour vous aider.
+        </p>
+    </div>
+</section>
+
+<!-- CONTENU PRINCIPAL -->
+<main>
+    <section class="section" aria-label="Formulaire et informations de contact">
+        <div class="contact-container">
+            <div class="contact-grid">
+
+                <!-- FORMULAIRE DE CONTACT -->
+                <div class="contact-form">
+                    <h2 class="form-title">
+                        <i class="fas fa-paper-plane" aria-hidden="true">
+                        </i>
+                        Envoyez-nous un message
+                    </h2>
+
+                    <form id="contactForm" action="#" method="POST">
+
+                        <div class="form-group">
+                            <label for="name">
+                                Nom complet
+                                <span class="required">*
+                                </span>
+                            </label>
+                            <input type="text" id="name" name="name" required placeholder="Jean Dupont" aria-required="true" autocomplete="name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">
+                                Adresse email
+                                <span class="required">*
+                                </span>
+                            </label>
+                            <input type="email" id="email" name="email" required placeholder="jean.dupont@email.com" aria-required="true" autocomplete="email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">
+                                Téléphone
+                            </label>
+                            <input type="tel" id="phone" name="phone" placeholder="+33 1 23 45 67 89" pattern="[0-9+() \-]{10,}" autocomplete="tel">
+                        </div>
+
+                        <div class="form-group">
+                            <label id="subject-label">
+                                Sujet
+                                <span class="required">*
+                                </span>
+                            </label>
+
+                            <div class="dropdown-wrapper" id="subject-dropdown">
+                                <div class="dropdown-arrow" aria-hidden="true">
+                                    <i class="fas fa-chevron-down">
+                                    </i>
+                                </div>
+
+                                <div class="search-input" role="combobox" aria-labelledby="subject-label" aria-expanded="false" aria-haspopup="listbox" aria-controls="subject-options" aria-required="true" tabindex="0">
+                                    Sélectionnez un sujet
+                                </div>
+
+                                <div class="dropdown-results" id="subject-options" role="listbox" aria-labelledby="subject-label">
+                                    <div role="option" data-value="devis" aria-selected="false" tabindex="0">
+                                        Demande de devis
+                                    </div>
+                                    <div role="option" data-value="technique" aria-selected="false" tabindex="0">
+                                        Question technique
+                                    </div>
+                                    <div role="option" data-value="calculateur" aria-selected="false" tabindex="0">
+                                        Problème avec le calculateur
+                                    </div>
+                                    <div role="option" data-value="partenariat" aria-selected="false" tabindex="0">
+                                        Demande de partenariat
+                                    </div>
+                                    <div role="option" data-value="autre" aria-selected="false" tabindex="0">
+                                        Autre
+                                    </div>
+                                </div>
+                            </div>
+
+                            <input type="hidden" id="subject" name="subject" value="">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">
+                                Votre message
+                                <span class="required">*
+                                </span>
+                            </label>
+                            <textarea id="message" name="message" required placeholder="Décrivez votre projet ou posez votre question..." aria-required="true">
+                            </textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newsletter">
+                                <input type="checkbox" id="newsletter" name="newsletter" checked>
+                                Je souhaite recevoir la newsletter FrenchSun
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="action-button action-outline">
+                                <i class="fas fa-undo" aria-hidden="true">
+                                </i>
+                                Réinitialiser
+                            </button>
+
+                            <button type="submit" class="action-button action-primary">
+                                <i class="fas fa-paper-plane" aria-hidden="true">
+                                </i>
+                                Envoyer le message
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- INFORMATIONS DE CONTACT -->
+                <div class="contact-info">
+
+                    <!-- Coordonnées -->
+                    <div class="info-section">
+                        <h3>
+                            <i class="fas fa-info-circle" aria-hidden="true">
+                            </i>
+                            Nos coordonnées
+                        </h3>
+
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true">
+                            </i>
+                            <span>
+                                41 rue Mazarine
+                                <br>
+                                75006 Paris, France
+                            </span>
+                        </div>
+
+                        <div class="info-item">
+                            <i class="fas fa-phone" aria-hidden="true">
+                            </i>
+                            <a href="tel:+33123456789">+33 1 23 45 67 89
+                            </a>
+                        </div>
+
+                        <div class="info-item">
+                            <i class="fas fa-envelope" aria-hidden="true">
+                            </i>
+                            <a href="mailto:contact@frenchsun.fr">contact@frenchsun.fr
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Horaires -->
+                    <div class="info-section">
+                        <h3>
+                            <i class="fas fa-clock" aria-hidden="true">
+                            </i>
+                            Horaires d'ouverture
+                        </h3>
+
+                        <div class="opening-hours">
+                            <table aria-label="Horaires d'ouverture">
+                                <tbody>
+                                    <tr>
+                                        <td>Lundi - Vendredi
+                                        </td>
+                                        <td>9h00 - 18h00
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Samedi
+                                        </td>
+                                        <td>9h00 - 13h00
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dimanche
+                                        </td>
+                                        <td>Fermé
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Réseaux sociaux -->
+                    <div class="info-section">
+                        <h3>
+                            <i class="fas fa-share-alt" aria-hidden="true">
+                            </i>
+                            Suivez-nous
+                        </h3>
+
+                        <div class="social-links" style="justify-content: flex-start; gap: 15px;">
+                            <a href="#" aria-label="Facebook FrenchSun" style="width: 40px; height: 40px; background-color: #3b5998;">
+                                <i class="fab fa-facebook-f" aria-hidden="true">
+                                </i>
+                            </a>
+                            <a href="#" aria-label="Twitter FrenchSun" style="width: 40px; height: 40px; background-color: #1da1f2;">
+                                <i class="fab fa-twitter" aria-hidden="true">
+                                </i>
+                            </a>
+                            <a href="#" aria-label="LinkedIn FrenchSun" style="width: 40px; height: 40px; background-color: #0077b5;">
+                                <i class="fab fa-linkedin-in" aria-hidden="true">
+                                </i>
+                            </a>
+                            <a href="#" aria-label="Instagram FrenchSun" style="width: 40px; height: 40px; background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);">
+                                <i class="fab fa-instagram" aria-hidden="true">
+                                </i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CARTE -->
+            <div class="contact-map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d18000!2d2.3342291197536635!3d48.85694678209751!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e671d8d423d6d5%3A0xde416403f6796e96!2s41%20Rue%20Mazarine%2C%2075006%20Paris!5e0!3m2!1sfr!2sfr!4v1785598334418!5m2!1sfr!2sfr" title="Localisation de FrenchSun au 41 rue Mazarine à Paris" width="600" height="450" style="border: 0;" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<!-- FOOTER PROPRE À CONTACT -->
+<footer>
+    <div class="footer-container">
+
+        <div class="footer-section">
+            <h3>À propos de FrenchSUN
+            </h3>
+            <p>FrenchSun est votre partenaire pour l'analyse du potentiel solaire en France. Nous fournissons des données précises et à jour pour vous aider à prendre les meilleures décisions pour vos projets solaires.
+            </p>
+
+            <div class="social-links">
+                <a href="#" aria-label="Facebook FrenchSun">
+                    <i class="fab fa-facebook-f" aria-hidden="true">
+                    </i>
+                </a>
+                <a href="#" aria-label="Twitter FrenchSun">
+                    <i class="fab fa-twitter" aria-hidden="true">
+                    </i>
+                </a>
+                <a href="#" aria-label="LinkedIn FrenchSun">
+                    <i class="fab fa-linkedin-in" aria-hidden="true">
+                    </i>
+                </a>
+                <a href="#" aria-label="Instagram FrenchSun">
+                    <i class="fab fa-instagram" aria-hidden="true">
+                    </i>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h3>Liens Utiles
+            </h3>
+            <ul>
+                <li>
+                    <a href="#explorer" data-page="explorer" aria-label="Explorer les données solaires">Explorer les données
+                    </a>
+                </li>
+                <li>
+                    <a href="#calculateur" data-page="calculateur" aria-label="Calculer mon potentiel solaire">Calculer mon potentiel
+                    </a>
+                </li>
+                <li>
+                    <a href="#contact" data-page="contact" aria-label="Contact FrenchSun">Contact
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Ressources
+            </h3>
+            <ul>
+                <li>
+                    <a href="#" aria-label="Foire aux questions">FAQ
+                    </a>
+                </li>
+                <li>
+                    <a href="#" aria-label="Documentation technique">Documentation
+                    </a>
+                </li>
+                <li>
+                    <a href="#blog" data-page="blog" aria-label="Blog FrenchSun">Blog
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Contact
+            </h3>
+            <ul>
+                <li>
+                    <i class="fas fa-map-marker-alt" aria-hidden="true">
+                    </i>
+                    41 rue Mazarine, 75006 Paris
+                </li>
+                <li>
+                    <i class="fas fa-phone" aria-hidden="true">
+                    </i>
+                    <a href="tel:+33123456789">+33 1 23 45 67 89
+                    </a>
+                </li>
+                <li>
+                    <i class="fas fa-envelope" aria-hidden="true">
+                    </i>
+                    <a href="mailto:contact@frenchsun.fr">contact@frenchsun.fr
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        <p>© 2026 <strong>French<span class="sun-color">Sun</span></strong> | Tous droits réservés</p>
+    </div>
+</footer>
