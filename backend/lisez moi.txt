@@ -1,0 +1,4 @@
+Pour démarrer l'API, ouvrir l'invite de commande CMD puis acceder au chemin de l'API et lancer node server.js:
+
+cd C:\Users\William\Documents\IRRADIANCE\TRAVAIL\frenchsun\backend
+node server.js
