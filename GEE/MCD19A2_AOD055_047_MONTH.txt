@@ -1,0 +1,53 @@
+// 1. Définir la région d'intérêt (France métropolitaine)
+var france = ee.Geometry.Rectangle([-5.2, 41.3, 9.6, 51.1]);
+
+// 2. Fonction pour calculer la moyenne mensuelle d'AOD
+function calculateMonthlyAOD(collection, startDate, endDate, bandName) {
+  return collection
+    .filterDate(startDate, endDate)
+    .filterBounds(france)
+    .select(bandName)
+    .mean()
+    .clip(france)
+    .multiply(0.001); // Conversion en fraction (0-1)
+}
+
+// 3. Fonction pour exporter une image vers Google Cloud Storage
+function exportToCloudStorage(image, fileNamePrefix) {
+  Export.image.toCloudStorage({
+    image: image,
+    description: fileNamePrefix,
+    bucket: 'willy_solar',  // Remplacez par votre bucket
+    fileNamePrefix: fileNamePrefix,
+    scale: 1000,
+    region: france,
+    maxPixels: 1e9,
+    fileFormat: 'GeoTIFF',
+    crs: 'EPSG:3035'
+  });
+}
+
+// 4. Définir la période (exemple : année 2016)
+var year = 2018;
+
+// 5. Charger la collection MCD19A2
+var aodCollection = ee.ImageCollection('MODIS/061/MCD19A2_GRANULES');
+
+// 6. Boucle sur chaque mois de l'année
+for (var month = 1; month <= 12; month++) {
+  // Définir les dates de début et de fin du mois
+  var startDate = ee.Date.fromYMD(year, month, 1);
+  var endDate = startDate.advance(1, 'month');
+
+  // Calculer la moyenne mensuelle pour AOD_047 et AOD_055
+  var aod47_mean = calculateMonthlyAOD(aodCollection, startDate, endDate, 'Optical_Depth_047');
+  var aod55_mean = calculateMonthlyAOD(aodCollection, startDate, endDate, 'Optical_Depth_055');
+
+  // 7. Exportation vers Google Cloud Storage
+  var monthStr = ('0' + month).slice(-2);
+  var fileNamePrefix47 = 'MCD19A2_AOD_' + year + monthStr + '_Optical_Depth_047';
+  var fileNamePrefix55 = 'MCD19A2_AOD_' + year + monthStr + '_Optical_Depth_055';
+
+  exportToCloudStorage(aod47_mean, fileNamePrefix47);
+  exportToCloudStorage(aod55_mean, fileNamePrefix55);
+}

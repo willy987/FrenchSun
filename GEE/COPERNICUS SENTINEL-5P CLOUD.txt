@@ -1,0 +1,53 @@
+// ============================================================
+// COPERNICUS SENTINEL-5P CLOUD
+// Moyennes mensuelles France métropolitaine
+// ============================================================
+
+var year = 2026;
+var months = [8];
+var g = 0.85;
+
+var france = ee.Geometry.Rectangle([-5.2, 41.3, 9.6, 51.1]);
+
+var addCloudMetrics = function(image) {
+  var CF = image.select('cloud_fraction');
+  var COD = image.select('cloud_optical_depth');
+  var mu0 = image.select('solar_zenith_angle').multiply(Math.PI / 180).cos();
+  var validMask = CF.mask().and(COD.mask()).and(mu0.gt(0));
+  var Fdir = ee.Image.constant(1).subtract(CF).add(CF.multiply(COD.divide(mu0).multiply(-1).exp())).rename('Cloud_Direct_Factor').updateMask(validMask);
+  var Fglobal = ee.Image.constant(1).subtract(CF).add(CF.multiply(ee.Image.constant(1).divide(ee.Image.constant(1).add(COD.multiply(1 - g).divide(mu0.multiply(2)))))).rename('Cloud_Global_Factor').updateMask(validMask);
+  var CFpercent = CF.multiply(100).rename('Cloud_Fraction_Percent').updateMask(validMask);
+  return ee.Image.cat([Fdir, Fglobal, CFpercent]);
+};
+
+Map.centerObject(france, 6);
+
+months.forEach(function(month) {
+
+  var start = ee.Date.fromYMD(year, month, 1);
+  var end = start.advance(1, 'month');
+
+  var cloudCollection = ee.ImageCollection('COPERNICUS/S5P/OFFL/L3_CLOUD').filterBounds(france).filterDate(start, end).select(['cloud_fraction', 'cloud_optical_depth', 'solar_zenith_angle']);
+
+  var cloudMetrics = cloudCollection.map(addCloudMetrics);
+
+  var monthlyImage = ee.Image.cat([
+    cloudMetrics.select('Cloud_Direct_Factor').mean(),
+    cloudMetrics.select('Cloud_Global_Factor').mean(),
+    cloudMetrics.select('Cloud_Fraction_Percent').mean()
+  ]).toFloat().clip(france);
+
+  var monthString = month < 10 ? '0' + month : '' + month;
+  var dateString = '' + year + monthString;
+
+  print('Nombre images ' + dateString + ' :', cloudMetrics.size());
+
+  Map.addLayer(monthlyImage.select('Cloud_Direct_Factor'), {min: 0, max: 1, palette: ['8B0000', 'FF0000', 'FF8C00', 'FFFF00', '7FFF00', '008000']}, 'Cloud Direct Factor ' + dateString, false);
+
+  Map.addLayer(monthlyImage.select('Cloud_Global_Factor'), {min: 0, max: 1, palette: ['8B0000', 'FF0000', 'FF8C00', 'FFFF00', '7FFF00', '008000']}, 'Cloud Global Factor ' + dateString, false);
+
+  Map.addLayer(monthlyImage.select('Cloud_Fraction_Percent'), {min: 0, max: 100, palette: ['FFFFFF', 'D6EAF8', '85C1E9', '3498DB', '21618C', '08306B']}, 'Cloud Fraction Percent ' + dateString, false);
+
+  Export.image.toDrive({image: monthlyImage, description: 'CLOUD_METRICS_' + dateString, folder: 'SATELLITE', fileNamePrefix: 'COPERNICUS_S5P_CLOUD_' + dateString, region: france, scale: 1000, crs: 'EPSG:3035', maxPixels: 1e13, fileFormat: 'GeoTIFF', formatOptions: {cloudOptimized: true}});
+
+});
