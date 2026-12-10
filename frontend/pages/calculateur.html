@@ -1,4 +1,5 @@
 <!-- HERO SECTION -->
+
 <section class="hero-calculator" aria-labelledby="hero-title">
     <div class="hero-container">
         <h1 id="hero-title">
@@ -11,8 +12,8 @@
 </section>
 
 <!-- CONTENU PRINCIPAL -->
-<main aria-label="Calculateur solaire">
 
+<main aria-label="Calculateur solaire">
     <!-- Zone de présentation -->
     <div class="presentation-text">
         <p>
@@ -24,446 +25,461 @@
             autonomie énergétique.
         </p>
     </div>
-
     <!-- Estimez votre production solaire -->
     <section class="section" aria-labelledby="calculator-title">
-
         <!-- FORMULAIRE -->
         <form id="solarCalculatorForm" class="calculator-form">
-
             <div class="form-grid">
-
                 <!-- Localisation -->
                 <div class="location-container">
-
                     <div class="location-inputs">
-
                         <h4>
                             <i class="fas fa-map-marker-alt" aria-hidden="true">
                             </i>
                             Localisation
                         </h4>
-
                         <label for="searchInput" class="search-container-label">
                             Commune
                             <span class="required">*</span>
                         </label>
-
                         <div class="search-container">
-
                             <input type="text" id="searchInput" class="search-input" placeholder="Rechercher une commune..." role="combobox" aria-label="Rechercher une commune" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="communeResults" aria-expanded="false" autocomplete="off">
-
                             <div id="communeResults" class="dropdown-results" role="listbox" aria-label="Communes proposées">
                             </div>
-
                             <button type="button" id="clearBtn-commune1" class="clear-input-icon" aria-label="Effacer la commune" hidden>
                                 <i class="fas fa-times" aria-hidden="true">
                                 </i>
                             </button>
-
                         </div>
-
                         <label for="address" class="search-container-label">
                             Adresse
                         </label>
-
                         <div class="search-container">
-
                             <input type="text" id="address" class="search-input" placeholder="Sélectionnez d'abord une commune..." autocomplete="off" disabled>
-
                             <div id="addressResults" class="dropdown-results" role="listbox" aria-label="Adresses proposées">
                             </div>
-
                         </div>
-
                     </div>
-
                     <div class="calcul-map-container">
                         <div id="calculator-map">
                         </div>
                     </div>
-
                 </div>
-
                 <!-- Configuration, orientation et options -->
                 <div class="form-sections-container">
-
                     <!-- Configuration -->
                     <div class="form-section">
-
                         <h4>
                             <i class="fas fa-solar-panel" aria-hidden="true">
                             </i>
                             Configuration
                         </h4>
-
                         <div class="form-group">
-
                             <label id="installation-type-label">
                                 Type d'installation
                             </label>
-
                             <div class="dropdown-wrapper" id="installationType">
-
                                 <div class="dropdown-arrow" aria-hidden="true">
                                     <i class="fas fa-chevron-down">
                                     </i>
                                 </div>
-
                                 <div class="search-input" role="combobox" aria-labelledby="installation-type-label" aria-expanded="false" aria-haspopup="listbox" aria-controls="installation-type-options" tabindex="0">
                                     Toiture
                                 </div>
-
                                 <div class="dropdown-results" id="installation-type-options" role="listbox">
-
                                     <div role="option" data-value="toit" tabindex="0">
                                         Toiture
                                     </div>
-
                                     <div role="option" data-value="sol" tabindex="0">
                                         Au sol
                                     </div>
-
                                     <div role="option" data-value="balcon" tabindex="0">
                                         Balcon
                                     </div>
-
                                 </div>
-
                             </div>
-
                             <input type="hidden" id="installationTypeValue" name="installationType" value="toit">
-
                         </div>
-
                         <div class="form-group">
-
                             <label for="surfaceArea">
                                 Surface (m²)
                             </label>
-
                             <input type="number" id="surfaceArea" name="surfaceArea" min="1" max="10000" value="20" required>
-
                         </div>
-
                         <div class="form-group">
-
                             <label id="panel-efficiency-label">
                                 Rendement panneaux (%)
                             </label>
-
                             <div class="dropdown-wrapper" id="panelEfficiency">
-
                                 <div class="dropdown-arrow" aria-hidden="true">
                                     <i class="fas fa-chevron-down">
                                     </i>
                                 </div>
-
                                 <div class="search-input" role="combobox" aria-labelledby="panel-efficiency-label" aria-expanded="false" aria-haspopup="listbox" aria-controls="panel-efficiency-options" tabindex="0">
                                     18%
                                 </div>
-
                                 <div class="dropdown-results" id="panel-efficiency-options" role="listbox">
-
                                     <div role="option" data-value="18" tabindex="0">
                                         18%
                                     </div>
-
                                     <div role="option" data-value="20" tabindex="0">
                                         20%
                                     </div>
-
                                 </div>
-
                             </div>
-
                             <input type="hidden" id="panelEfficiencyValue" name="panelEfficiency" value="18">
-
                         </div>
-
                     </div>
-
                     <!-- Orientation -->
                     <div class="form-section">
-
                         <h4>
                             <i class="fas fa-compass" aria-hidden="true">
                             </i>
                             Orientation
                         </h4>
-
                         <div class="form-group">
-
                             <label id="roof-orientation-label">
                                 Orientation
                             </label>
-
                             <div class="dropdown-wrapper" id="roofOrientation">
-
                                 <div class="dropdown-arrow" aria-hidden="true">
                                     <i class="fas fa-chevron-down">
                                     </i>
                                 </div>
-
                                 <div class="search-input" role="combobox" aria-labelledby="roof-orientation-label" aria-expanded="false" aria-haspopup="listbox" aria-controls="roof-orientation-options" tabindex="0">
                                     Sud
                                 </div>
-
                                 <div class="dropdown-results" id="roof-orientation-options" role="listbox">
-
                                     <div role="option" data-value="sud" tabindex="0">
                                         Sud
                                     </div>
-
                                     <div role="option" data-value="sud-est" tabindex="0">
                                         Sud-Est
                                     </div>
-
                                     <div role="option" data-value="est" tabindex="0">
                                         Est
                                     </div>
-
                                 </div>
-
                             </div>
-
                             <input type="hidden" id="roofOrientationValue" name="roofOrientation" value="sud">
-
                         </div>
-
                         <div class="form-group">
-
                             <label id="roof-inclination-label">
                                 Inclinaison (degrés)
                             </label>
-
                             <div class="dropdown-wrapper" id="roofInclination">
-
                                 <div class="dropdown-arrow" aria-hidden="true">
                                     <i class="fas fa-chevron-down">
                                     </i>
                                 </div>
-
                                 <div class="search-input" role="combobox" aria-labelledby="roof-inclination-label" aria-expanded="false" aria-haspopup="listbox" aria-controls="roof-inclination-options" tabindex="0">
                                     30° (optimal)
                                 </div>
-
                                 <div class="dropdown-results" id="roof-inclination-options" role="listbox">
-
                                     <div role="option" data-value="30" tabindex="0">
                                         30° (optimal)
                                     </div>
-
                                     <div role="option" data-value="0" tabindex="0">
                                         0° (plat)
                                     </div>
-
                                     <div role="option" data-value="45" tabindex="0">
                                         45°
                                     </div>
-
                                 </div>
-
                             </div>
-
                             <input type="hidden" id="roofInclinationValue" name="roofInclination" value="30">
-
                         </div>
-
                         <div class="form-group">
-
                             <label id="shading-label">
                                 Ombre portée
                             </label>
-
                             <div class="dropdown-wrapper" id="shading">
-
                                 <div class="dropdown-arrow" aria-hidden="true">
                                     <i class="fas fa-chevron-down">
                                     </i>
                                 </div>
-
                                 <div class="search-input" role="combobox" aria-labelledby="shading-label" aria-expanded="false" aria-haspopup="listbox" aria-controls="shading-options" tabindex="0">
                                     Aucune
                                 </div>
-
                                 <div class="dropdown-results" id="shading-options" role="listbox">
-
                                     <div role="option" data-value="0" tabindex="0">
                                         Aucune
                                     </div>
-
                                     <div role="option" data-value="10" tabindex="0">
                                         Faible (10%)
                                     </div>
-
                                 </div>
-
                             </div>
-
                             <input type="hidden" id="shadingValue" name="shading" value="0">
-
                         </div>
-
                     </div>
-
                     <!-- Options -->
                     <div class="form-section">
-
                         <h4>
                             <i class="fas fa-cog" aria-hidden="true">
                             </i>
                             Options
                         </h4>
-
                         <div class="form-group">
-
                             <label for="consumption">
                                 Consommation annuelle (kWh)
                             </label>
-
                             <input type="number" id="consumption" name="consumption" min="0" placeholder="Votre consommation">
-
                         </div>
-
                         <div class="form-group">
-
                             <label for="electricityPrice">
                                 Prix du kWh (€)
                             </label>
-
-                            <input type="number" id="electricityPrice" name="electricityPrice" min="0" max="1" step="0.01" value="0.20">
-
+                            <input 
+                            type="number" 
+                            id="electricityPrice" 
+                            name="electricityPrice" 
+                            min="0" 
+                            max="1" 
+                            step="0.01" 
+                            value="0.24">
                         </div>
-
                     </div>
-
                 </div>
-
             </div>
-
             <!-- Boutons du formulaire -->
             <div class="form-actions">
-
                 <button type="submit" class="action-button action-primary">
                     <i class="fas fa-calculator" aria-hidden="true">
                     </i>
                     Simuler mon potentiel solaire
                 </button>
-
             </div>
-
         </form>
-
         <!-- RÉSULTATS : masqués avant le calcul -->
         <div id="calculatorResults" class="results-section hidden">
-
             <!-- Chiffres clés et graphique -->
             <section class="stats-section" aria-labelledby="stats-title">
+                <div class="fs-stats-container">
+                    <div class="section-title">
+                        <h2 id="stats-title" class="features-title">
+                            Chiffres clés
+                        </h2>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number counter" data-target="0">
+                                0
+                            </div>
+                            <div class="stat-label">
+                                Production annuelle <br> (kWh/an)
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number counter" data-target="0">
+                                0
+                            </div>
+                            <div class="stat-label">
+                                Économies annuelles <br> (€/an)
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number counter" data-target="0">
+                                0
+                            </div>
+                            <div class="stat-label">
+                                CO₂ évité <br> (kg)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fs-stats-content-row">
+                        <div class="fs-energy-chart" aria-labelledby="fs-energy-chart-title">
+                            <h4 class="chart-title" id="fs-energy-chart-title"><i class="fas fa-chart-bar" aria-hidden="true"></i><span>Production solaire mensuelle</span></h4>
+                            <div class="chart-wrapper fs-energy-chart-wrap">
+                                <canvas id="fs-energy-chart" role="img" aria-label="Histogramme des productions solaires de janvier à décembre en kilowattheures"></canvas>
+                            </div>
+                        </div>
+                        <div class="presentation-text fs-stats-text">
+                            <p>Ce graphique présente l’estimation de votre production solaire pour chaque mois de l’année. La production varie selon les saisons et les conditions d’ensoleillement.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
+            <!-- SIMULATEUR ÉNERGÉTIQUE FRENCHSUN -->
+            <section id="fsEnergy" class="fs-energy" aria-labelledby="fs-energy-title">
+                <div class="fs-autonomie-container">
                 <div class="section-title">
-                    <h2 id="stats-title" class="features-title">
-                        Résultats
+                    <h2 id="fs-energy-title" class="features-title">
+                        Mon autonomie solaire
                     </h2>
                 </div>
-
-                <div class="stats-grid">
-
-                    <div class="stat-card">
-
-                        <div class="stat-number counter" data-target="0">
-                            0
-                        </div>
-
-                        <div class="stat-label">
-                            Production annuelle (kWh/an)
-                        </div>
-
-                    </div>
-
-                    <div class="stat-card">
-
-                        <div class="stat-number counter" data-target="0">
-                            0
-                        </div>
-
-                        <div class="stat-label">
-                            Économies annuelles (€/an)
-                        </div>
-
-                    </div>
-
-                    <div class="stat-card">
-
-                        <div class="stat-number counter" data-target="0">
-                            0
-                        </div>
-
-                        <div class="stat-label">
-                            CO₂ évité (kg)
-                        </div>
-
-                    </div>
-
-                    <div class="stat-card">
-
-                        <div class="stat-number counter" data-target="0">
-                            0
-                        </div>
-
-                        <div class="stat-label">
-                            Autonomie (%)
-                        </div>
-
-                    </div>
-
-                    <!-- Graphique placé à côté des cartes -->
-                    <div class="charts-container">
-
-                        <div class="chart">
-
-                            <h4 class="chart-title">
-                                <i class="fas fa-bolt" aria-hidden="true">
-                                </i>
-                                Production mensuelle
-                            </h4>
-
-                            <div class="chart-wrapper">
-
-                                <canvas id="calculatorChart" role="img" aria-label="Estimation de la production solaire mensuelle">
-                                </canvas>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
+                <div class="fs-energy-section-head">
+                    <h3>
+                        Ajouter et configurer mes équipements
+                    </h3>
+                    <span id="fs-energy-count">
+                        0 actif
+                    </span>
                 </div>
-
+                <div class="fs-modern-toolbar" aria-label="Recherche et résumé des équipements">
+                    <div class="fs-modern-overview"><span><i class="fas fa-bolt" aria-hidden="true"></i> Consommation moyenne</span><strong id="fs-modern-daily">0 kWh / jour</strong><small>Calculée sur une semaine type, selon les appareils actifs.</small></div>
+                    <label class="fs-modern-search-label" for="fs-modern-search">Rechercher un équipement</label>
+                    <input type="search" id="fs-modern-search" placeholder="Ex. Réfrigérateur, lave-linge, éclairage…" autocomplete="off">
+                    <div class="fs-modern-filter" role="group" aria-label="Filtrer les équipements">
+                        <button type="button" class="is-active" data-filter="all" aria-pressed="true">Tous</button>
+                        <button type="button" data-filter="active" aria-pressed="false">Mes équipements</button>
+                        <button type="button" data-filter="available" aria-pressed="false">À ajouter</button>
+                    </div>
+                    <p class="fs-modern-help">Choisissez un appareil pour afficher ses réglages. Les modifications mettent à jour votre bilan solaire.</p>
+                </div>
+                <!-- Liste des équipements : une colonne, cinq cartes visibles au maximum. -->
+                <style>
+                    #calculatorResults #fsEnergy .fs-energy-devices-scroll {
+                        height: 410px;
+                        max-height: 410px;
+                        overflow-y: auto;
+                        overflow-x: hidden;
+                        overscroll-behavior: contain;
+                        scrollbar-gutter: stable;
+                    }
+                    #calculatorResults #fsEnergy .fs-energy-devices-scroll .fs-energy-device {
+                        min-height: 72px;
+                        width: 95%;
+                        margin-left: auto;
+                        margin-right: auto;
+                        box-sizing: border-box;
+                    }
+                    #calculatorResults #fsEnergy .fs-energy-devices-scroll .fs-energy-add {
+                        width: 95%;
+                        margin-left: auto;
+                        margin-right: auto;
+                        box-sizing: border-box;
+                    }
+                </style>
+                <div class="fs-energy-devices-scroll" role="region" aria-label="Liste des équipements, défilement vertical" tabindex="0">
+                <div id="fs-energy-devices">
+                </div>
+                <button type="button" class="fs-energy-add" id="fs-energy-add">
+                    + &nbsp; Ajouter un équipement personnalisé
+                </button>
+                <div id="fs-energy-new" class="fs-energy-panel fs-energy-new" hidden>
+                    <div class="fs-energy-section-head">
+                        <h3>
+                            Nouvel équipement
+                        </h3>
+                    </div>
+                    <label for="fs-energy-name">
+                        Nom de l'appareil
+                    </label>
+                    <input id="fs-energy-name" placeholder="Ex. Ordinateur" maxlength="80">
+                                         <div class="fs-energy-fields">
+                         <label>Quantité<input id="fs-energy-qty" type="number" min="1" step="1" value="1"></label>
+                         <label>Puissance W<input id="fs-energy-watts" type="number" min="0" step="any" value="100"></label>
+                         <label>Jours / sem.<select id="fs-energy-days" aria-label="Jours par semaine"><option value="1">1 j</option><option value="2">2 j</option><option value="3">3 j</option><option value="4">4 j</option><option value="5">5 j</option><option value="6">6 j</option><option value="7" selected>7 j</option></select></label>
+                     </div>
+                     <div id="fs-energy-new-hours"></div>
+<div class="fs-energy-new-actions">
+                        <button type="button" id="fs-energy-save">
+                            Ajouter
+                        </button>
+                        <button type="button" id="fs-energy-dismiss">
+                            Annuler
+                        </button>
+                    </div>
+                </div>
+                </div>
+                <div class="fs-energy-summary" style="padding-top: 40px;">
+                    <div class="fs-energy-panel">
+                        <h4>
+                            <label id="fs-energy-month-label">Mois d'analyse</label>
+                        </h4>
+                        <div class="dropdown-wrapper fs-energy-month-dropdown" id="fs-energy-month-dropdown">
+                            <div class="dropdown-arrow" aria-hidden="true">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="search-input" role="combobox" aria-labelledby="fs-energy-month-label" aria-expanded="false" aria-haspopup="listbox" aria-controls="fs-energy-month-options" tabindex="0">Juillet</div>
+                            <div class="dropdown-results" id="fs-energy-month-options" role="listbox">
+                                <div role="option" data-value="0" tabindex="0">Janvier</div>
+                                <div role="option" data-value="1" tabindex="0">Février</div>
+                                <div role="option" data-value="2" tabindex="0">Mars</div>
+                                <div role="option" data-value="3" tabindex="0">Avril</div>
+                                <div role="option" data-value="4" tabindex="0">Mai</div>
+                                <div role="option" data-value="5" tabindex="0">Juin</div>
+                                <div role="option" data-value="6" tabindex="0">Juillet</div>
+                                <div role="option" data-value="7" tabindex="0">Août</div>
+                                <div role="option" data-value="8" tabindex="0">Septembre</div>
+                                <div role="option" data-value="9" tabindex="0">Octobre</div>
+                                <div role="option" data-value="10" tabindex="0">Novembre</div>
+                                <div role="option" data-value="11" tabindex="0">Décembre</div>
+                            </div>
+                        </div>
+                        <select id="fs-energy-month" class="fs-energy-month-native" aria-label="Mois d'analyse" tabindex="-1" hidden></select>
+                    </div>
+                    <div class="fs-energy-panel">
+                        <h4>
+                            Production mensuelle
+                        </h4>
+                        <div>
+                            <div id="fs-energy-production" class="stat-number">
+                                —
+                            </div>
+                            <small>
+                                kWh
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="fs-energy-panel fs-energy-coverage" aria-labelledby="fs-energy-autonomy-title">
+                    <h3 id="fs-energy-autonomy-title">Bilan solaire par temps clair</h3>
+                    <div class="fs-energy-autonomy-metrics">
+                        <div class="fs-energy-autonomy-metric">
+                            <span>Consommation totale des équipements</span>
+                            <strong id="fs-energy-consumption-day">—</strong>
+                        </div>
+                        <div class="fs-energy-autonomy-metric">
+                            <span>Consommation couverte par le solaire</span>
+                            <strong id="fs-energy-covered-day">—</strong>
+                        </div>
+                    </div>
+                    <div class="fs-energy-autonomy-divider"></div>
+                    <h4>Taux d'autonomie solaire</h4>
+                    <strong id="fs-energy-coverage">—</strong>
+                    <div class="fs-energy-track" role="img" aria-label="Répartition de la consommation entre solaire et réseau">
+                        <div id="fs-energy-progress"></div>
+                    </div>
+                    <div class="fs-energy-autonomy-legend">
+                        <span id="fs-energy-solar-share">— solaire</span>
+                        <span id="fs-energy-grid-share">— réseau</span>
+                    </div>
+                    <p id="fs-energy-autonomy-note">Estimation pour une journée représentative du mois sélectionné, en conditions de ciel clair et sans batterie.</p>
+                </div>
+                <!-- Production photovoltaïque horaire calculée pour l’adresse et le mois sélectionnés -->
+                <div class="fs-energy-panel fs-energy-hourly-panel" aria-labelledby="fs-energy-hourly-title">
+                    <h3 id="fs-energy-hourly-title">Production et consommation électriques heure par heure</h3>
+                    <div class="fs-energy-hourly-chart-wrap">
+                        <canvas id="fs-energy-hourly-chart" role="img" aria-label="Courbes de production solaire et de consommation électrique horaires, de 00 h à 23 h"></canvas>
+                    </div>
+                    <p id="fs-energy-hourly-status" class="fs-energy-hourly-status" role="status" aria-live="polite">Effectuez une simulation pour afficher la production et la consommation horaires.</p>
+                </div>
+                <div class="fs-energy-footer">
+                    <small>
+                        La couverture est un bilan mensuel théorique, sans prise en compte des horaires d'utilisation ni du stockage par batterie.
+                    </small>
+                </div>
+                </div><!-- /.fs-autonomie-container -->
             </section>
 
             <!-- Ce bouton apparaît et disparaît avec les résultats -->
             <div class="results-actions">
-
                 <button type="button" class="action-button action-outline" id="newCalculation">
                     <i class="fas fa-undo" aria-hidden="true">
                     </i>
                     Réinitialiser
                 </button>
-                
             </div>
-
         </div>
-
     </section>
-
 </main>
 
 <!-- FOOTER PROPRE AU CALCULATEUR -->
 <footer>
     <div class="footer-container">
-
         <div class="footer-section">
             <h3>À propos de FrenchSun
             </h3>
@@ -472,7 +488,6 @@
                 en France. Nous fournissons des données précises et à jour pour
                 vous aider à prendre les meilleures décisions pour vos projets solaires.
             </p>
-
             <div class="social-links">
                 <a href="#" aria-label="Facebook FrenchSun">
                     <i class="fab fa-facebook-f" aria-hidden="true">
@@ -492,7 +507,6 @@
                 </a>
             </div>
         </div>
-
         <div class="footer-section">
             <h3>Liens Utiles
             </h3>
@@ -511,7 +525,6 @@
                 </li>
             </ul>
         </div>
-
         <div class="footer-section">
             <h3>Ressources
             </h3>
@@ -530,12 +543,10 @@
                 </li>
             </ul>
         </div>
-
         <div class="footer-section">
             <h3>Contact
             </h3>
             <ul>
-
                 <li>
                     <i class="fas fa-envelope" aria-hidden="true">
                     </i>

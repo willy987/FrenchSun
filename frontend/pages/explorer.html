@@ -13,22 +13,9 @@
         <!-- Colonne gauche -->
         <div id="left-column">
 
-            <h4>Explorer nos données
+            <h4 class="features-title">
+                Explorer nos données
             </h4>
-
-            <!-- Zone de présentation -->
-            <div class="presentation-text">
-                <p>
-                    Explorez les données solaires et climatiques
-                    en France grâce à notre carte interactive.
-                    Sélectionnez une donnée (énergie solaire,
-                    ensoleillement ou température), puis déplacez
-                    le curseur pour choisir un mois.
-                    Zoomez et déplacez-vous pour comparer les
-                    territoires et observer les variations au
-                    fil des saisons.
-                </p>
-            </div>
 
             <!-- Sélection de la donnée -->
             <div class="dropdown-wrapper" id="product-dropdown">
@@ -185,21 +172,36 @@
                     </canvas>
                 </div>
 
-                <!-- Second graphique : moyennes mensuelles -->
+                <!-- Second graphique : moyenne mensuelle -->
                 <h4 class="chart-title">
                     <i class="fas fa-chart-bar" aria-hidden="true">
                     </i>
                     <span id="explorer-monthly-chart-title">
-                        Moyennes mensuelles dans la commune
+                        Moyenne mensuelle dans la commune
                     </span>
                 </h4>
 
                 <div id="explorer-monthly-chart-wrapper" class="chart-wrapper explorer-monthly-chart-wrapper">
-                    <canvas id="explorerMonthlyChart" role="img" aria-label="Moyennes mensuelles de janvier à décembre dans la commune">
+                    <canvas id="explorerMonthlyChart" role="img" aria-label="Moyenne mensuelle de janvier à décembre dans la commune">
                     </canvas>
                 </div>
 
             </div>
+
+                        <!-- Zone de présentation -->
+            <div class="presentation-text">
+                <p>
+                    Explorez les données solaires et climatiques
+                    en France grâce à notre carte interactive.
+                    Sélectionnez une donnée (énergie solaire,
+                    ensoleillement ou température), puis déplacez
+                    le curseur pour choisir un mois.
+                    Zoomez et déplacez-vous pour comparer les
+                    territoires et observer les variations au
+                    fil des saisons.
+                </p>
+            </div>
+            
         </div>
 
         <!-- Carte et légende -->

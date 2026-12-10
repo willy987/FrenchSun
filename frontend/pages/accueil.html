@@ -2,111 +2,131 @@
 <div class="home-hero">
     <img src="assets/icons/logo-frenchsun.svg" class="home-hero-logo" alt="FrenchSun">
 
-    <p>
-        Découvrez le potentiel solaire de votre région et optimisez
-        votre production d'énergie verte avec FrenchSun
-    </p>
+    <h2>
+        Le potentiel solaire de la France à portée de clic
+    </h2>
 </div>
 
 <!-- CONTENU PRINCIPAL -->
 <main aria-label="Accueil">
 
-    <!-- Conteneur commun aux chiffres clés et aux services -->
+    <!-- CONTENEUR COMMUN AUX CHIFFRES CLÉS ET AUX SERVICES -->
     <div class="section" aria-label="Le potentiel solaire et les services FrenchSun">
 
         <!-- CHIFFRES CLÉS -->
         <section class="stats-section home-stats" aria-labelledby="home-stats-heading">
+
             <div class="section-title">
                 <h2 id="home-stats-heading" class="features-title">
                     Chiffres clés
                 </h2>
-                <p>Le potentiel solaire en France en quelques nombres
+                <p>
+                    Le potentiel solaire en France en quelques nombres
                 </p>
             </div>
 
             <div class="stats-grid">
+
+                <!-- Irradiation globale -->
                 <div class="stat-card">
-                    <div class="stat-number counter" data-target="0" aria-label="Irradiation globale maximale">0
+                    <div
+                        class="stat-number counter"
+                        data-target="0"
+                        data-stat="ghi_sum_france"
+                        aria-label="Irradiation globale annuelle">
+                        0
                     </div>
-                    <div class="stat-label">Irradiation globale (kWh/m²/an)
+                    <div class="stat-label">
+                        Irradiation globale (kWh/m²/an)
                     </div>
                 </div>
 
+                <!-- Puissance solaire moyenne -->
                 <div class="stat-card">
-                    <div class="stat-number counter" data-target="0" aria-label="Irradiance par temps clair maximale">0
+                    <div
+                        class="stat-number counter"
+                        data-target="0"
+                        data-stat="ghi_power_france"
+                        aria-label="Puissance solaire moyenne">
+                        0
                     </div>
-                    <div class="stat-label">Irradiance par temps clair (kWh/m²/jour)
+                    <div class="stat-label">
+                        Puissance solaire moyenne (GW)
                     </div>
                 </div>
 
+                <!-- Évolution depuis 2017 -->
                 <div class="stat-card">
-                    <div class="stat-number counter" data-target="0" aria-label="Évolution maximale depuis 2017">0
+                    <div
+                        class="stat-number counter"
+                        data-target="0"
+                        data-stat="ghi_tdto_france"
+                        aria-label="Évolution depuis 2017">
+                        0
                     </div>
-                    <div class="stat-label">Évolution depuis 2017 (%)
+                    <div class="stat-label">
+                        Évolution depuis 2017 (kWh/m²/an)
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- SERVICES -->
+            </div> <!-- Fin .stats-grid -->
+
+        </section> <!-- Fin .stats-section -->
+
+
+        <!-- NOS SERVICES -->
         <section class="home-services" aria-labelledby="home-services-heading">
+
             <div class="section-title">
-                <h2 id="home-services-heading" class="features-title">Nos services
+                <h2 id="home-services-heading" class="features-title">
+                    Nos services
                 </h2>
-                <p>
-                    Découvrez comment FrenchSun peut vous aider
-                    à optimiser votre production solaire
-                </p>
             </div>
 
             <div class="features-grid">
+
+                <!-- Simulateur solaire -->
                 <div class="feature-card">
                     <div class="feature-icon">
-                        <i class="fas fa-map-marked-alt" aria-hidden="true">
-                        </i>
+                        <i class="fas fa-solar-panel" aria-hidden="true"></i>
                     </div>
-                    <h3>Carte interactive
-                    </h3>
-                    <p>Visualisez le potentiel solaire par région et département en France
-                    </p>
+                    <h3>Simulateur solaire</h3>
+                    <p>Estimez votre potentiel photovoltaïque à votre adresse, en quelques clics.</p>
                 </div>
 
+                <!-- Analyses climatiques -->
                 <div class="feature-card">
                     <div class="feature-icon">
-                        <i class="fas fa-chart-line" aria-hidden="true">
-                        </i>
+                        <i class="fas fa-chart-line" aria-hidden="true"></i>
                     </div>
-                    <h3>Statistiques précises
-                    </h3>
-                    <p>Accédez à des données fiables sur l'ensoleillement et la production
-                    </p>
+                    <h3>Analyses climatiques</h3>
+                    <p>Explorez des données climatiques précises et suivez leur évolution au fil des années.</p>
                 </div>
 
+                <!-- Cartographie interactive -->
                 <div class="feature-card">
                     <div class="feature-icon">
-                        <i class="fas fa-search" aria-hidden="true">
-                        </i>
+                        <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
                     </div>
-                    <h3>Recherche par localisation
-                    </h3>
-                    <p>Trouvez facilement les informations pour votre ville, département ou région
-                    </p>
+                    <h3>Cartographie interactive</h3>
+                    <p>Visualisez l'ensoleillement et identifiez les territoires les plus favorables de France.</p>
                 </div>
 
+                <!-- Le solaire en toute simplicité -->
                 <div class="feature-card">
                     <div class="feature-icon">
-                        <i class="fas fa-mobile-alt" aria-hidden="true">
-                        </i>
+                        <i class="fas fa-book-open" aria-hidden="true"></i>
                     </div>
-                    <h3>Responsive design
-                    </h3>
-                    <p>Accès optimisé sur tous vos appareils
-                    </p>
+                    <h3>Le solaire en toute simplicité</h3>
+                    <p>Comprenez les données solaires et climatiques grâce à des informations claires, accessibles et faciles à interpréter.</p>
                 </div>
+
             </div>
+
         </section>
 
     </div>
+
 
 </main>
 
