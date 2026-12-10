@@ -6,7 +6,7 @@ Le projet comprend une interface web, une carte interactive, des graphiques et u
 
 ## Auteur
 
-Copyright © 2026 William Lafarge — Tous droits réservés.
+Copyright © 2026 FrenchSun — Tous droits réservés.
 
 ## Restrictions de réutilisation
 
